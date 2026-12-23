@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import API_URL from "../api";
 
 function AdminDashboard() {
   const [reports, setReports] = useState([]);
@@ -10,7 +11,7 @@ function AdminDashboard() {
 
   const fetchReports = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/issues");
+      const response = await fetch(`${API_URL}/api/issues`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch reports");
@@ -38,7 +39,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/issues/${reportId}/status`,
+        `${API_URL}/api/issues/${reportId}/status`,
         {
           method: "PUT",
           headers: {

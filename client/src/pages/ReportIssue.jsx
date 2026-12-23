@@ -8,6 +8,7 @@ import {
   ImagePlus,
   Send
 } from "lucide-react";
+import API_URL from "../api";
 
 function ReportIssue() {
   const navigate = useNavigate();
@@ -48,7 +49,7 @@ function ReportIssue() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/issues",
+        `${API_URL}/api/issues`,
         {
           method: "POST",
           headers: {

@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Search
 } from "lucide-react";
+import API_URL from "../api";
 
 function ExploreReports() {
   const [reports, setReports] = useState([]);
@@ -20,7 +21,7 @@ function ExploreReports() {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/issues");
+        const response = await fetch(`${API_URL}/api/issues`);
         const data = await response.json();
 
         if (!response.ok) {

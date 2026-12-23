@@ -12,6 +12,7 @@ import {
   User,
   MapPin
 } from "lucide-react";
+import API_URL from "../api";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -33,12 +34,13 @@ function Dashboard() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/issues/${user.id}`,{
+          `${API_URL}/api/issues/${user.id}`,
+          {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
           }
-      );
+        );
 
         const data = await response.json();
 

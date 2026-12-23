@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import {
   Leaf, User, Mail, Phone, Lock, ArrowRight
 } from "lucide-react";
+import API_URL from "../api";
 
 function Register() {
   const [formData, setFormData] = useState({
@@ -37,7 +38,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        `${API_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {
